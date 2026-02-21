@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        function searchResources() {
+            let input = document.getElementById("resourceSearch").value.toLowerCase();
+            let cards = document.querySelectorAll(".resource-card");
+
+            cards.forEach(card => {
+                let text = card.innerText.toLowerCase();
+                card.style.display = text.includes(input) ? "block" : "none";
+            });
+        }
+
+        function searchMedicines() {
+            let input = document.getElementById("medicineSearch").value.toLowerCase();
+            let cards = document.querySelectorAll(".medicine-card");
+
+            cards.forEach(card => {
+                let text = card.innerText.toLowerCase();
+                card.style.display = text.includes(input) ? "block" : "none";
+            });
+        }
+    </script>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo-section">
+        <img src="{{ url_for('static', filename='logo.png') }}" class="logo">
+        <h2>Hospital Dashboard</h2>
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/add">Add Resource</a>
+        <a href="/add_medicine">Add Medicine</a>
+    </nav>
+</header>
+
+<div class="dashboard-container">
+
+    <!-- ================= RESOURCES ================= -->
+    <h2>Resources</h2>
+
+    <input type="text"
+  
+           id="resourceSearch"
+           placeholder="Search Resources..."
+           class="search-bar"
+           onkeyup="searchResources()">
+
+    <div class="card-grid">
+        {% for r in resources %}
+        <div class="card resource-card">
+
+            <div class="card-header">
+                <h3>{{ r.name }}</h3>
+                <span class="status {{ r.status|lower }}">
+                    {{ r.status }}
+                </span>
+            </div>
+
+            <div class="card-value">
+                {{ r.available }} / {{ r.total }}
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill {{ r.status|lower }}"
+                     style="width: {{ r.percent }}%;">
+                </div>
+            </div>
+
+            <a href="/edit/{{ r.id }}" class="btn-secondary">Edit</a>
+
+        </div>
+        {% endfor %}
+    </div>
+
+
+    <!-- ================= MEDICINES ================= -->
+    <h2>Medicines</h2>
+
+    <input type="text"
+           id="medicineSearch"
+           placeholder="Search Medicines..."
+           class="search-bar"
+           onkeyup="searchMedicines()">
+           
+
+    <div class="card-grid">
+        {% for m in medicines %}
+        <div class="card medicine-card">
+
+            <div class="card-header">
+                <h3>{{ m.name }}</h3>
+                <span class="status {{ m.status|lower }}">
+                    {{ m.status }}
+                </span>
+            </div>
+
+            <div class="card-value">
+                {{ m.available }} / {{ m.total }}
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill {{ m.status|lower }}"
+                     style="width: {{ m.percent }}%;">
+                </div>
+            </div>
+
+            <a href="/edit_medicine/{{ m.id }}" class="btn-secondary">Edit</a>
+
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>
+
+
+

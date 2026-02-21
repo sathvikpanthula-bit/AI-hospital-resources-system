@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Resource</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo-section">
+        <img src="{{ url_for('static', filename='logo.png') }}" class="logo">
+        <h2>Edit Resource</h2>
+    </div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+</header>
+
+<div class="form-container">
+    <form method="POST" class="form-card">
+
+        <h3>Update Resource</h3>
+
+        <label>Total Quantity</label>
+        <input type="number" name="total" value="{{ resource[2] }}" required>
+
+        <label>Available Quantity</label>
+        <input type="number" name="available" value="{{ resource[3] }}" required>
+
+        <button type="submit" class="btn-primary">Update Resource</button>
+
+    </form>
+</div>
+
+</body>
+</html>

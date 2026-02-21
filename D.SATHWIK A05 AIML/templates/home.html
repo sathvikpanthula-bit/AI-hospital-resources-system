@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Resource System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body id="homebody">
+
+<header class="navbar">
+    <div class="logo-section">
+        <img src="{{ url_for('static', filename='logo.png') }}" class="logo">
+        <h2 style="font-family: sans-serif;">Health Resource Monitor</h2>
+    </div>
+
+    <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/add">Add Resource</a>
+        <a href="/add_medicine">Add Medicine</a>
+    </nav>
+</header>
+
+
+<section class="hero">
+    <h1>AI Powered Hospital Resource Monitoring</h1>
+    <p>Track beds, ICU, ventilators and medicines in real time.</p>
+    <a href="/dashboard" class="btn-primary">Go to Dashboard</a>
+</section>
+
+</body>
+</html>
